@@ -1,0 +1,9 @@
+# Measurement outputs (large, regenerable) - kept in local tarball backups instead
+ShakeTune_results/
+adxl_results/
+*.zip
+__pycache__/
+*.pyc
+# Moonraker/Klipper runtime junk
+*.bak
+.moonraker*
