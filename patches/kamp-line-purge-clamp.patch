@@ -1,0 +1,29 @@
+From cebcb971ad81a167c4c38146e06f213b9ce5a165 Mon Sep 17 00:00:00 2001
+From: frankramm <franlinkin18@gmail.com>
+Date: Sun, 6 Sep 2026 21:31:53 -0300
+Subject: [PATCH] Line_Purge: clamp purge line so line + string-break stay
+ within axis max (Raven local fix)
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+---
+ Configuration/Line_Purge.cfg | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Configuration/Line_Purge.cfg b/Configuration/Line_Purge.cfg
+index 4da1baf..7ed5ba7 100644
+--- a/Configuration/Line_Purge.cfg
++++ b/Configuration/Line_Purge.cfg
+@@ -30,8 +30,8 @@ gcode:
+     {% set purge_y_min = (all_points | map(attribute=1) | min | default(0)) %}                          # Object y min
+     {% set purge_y_max = (all_points | map(attribute=1) | max | default(0)) %}                          # Object y max
+ 
+-    {% set purge_x_center = ([((purge_x_max + purge_x_min) / 2) - (purge_amount / 2), 0] | max) %}      # Create center point of purge line relative to print on X axis
+-    {% set purge_y_center = ([((purge_y_max + purge_y_min) / 2) - (purge_amount / 2), 0] | max) %}      # Create center point of purge line relative to print on Y axis
++    {% set purge_x_center = ([([((purge_x_max + purge_x_min) / 2) - (purge_amount / 2), 0] | max), printer.toolhead.axis_maximum.x - purge_amount - 12] | min) %}      # Create center point of purge line relative to print on X axis
++    {% set purge_y_center = ([([((purge_y_max + purge_y_min) / 2) - (purge_amount / 2), 0] | max), printer.toolhead.axis_maximum.y - purge_amount - 12] | min) %}      # Create center point of purge line relative to print on Y axis
+ 
+     {% set purge_x_origin = ([purge_x_min - purge_margin, 0] | max) %}                                  # Add margin to x min, compare to 0, and choose the larger
+     {% set purge_y_origin = ([purge_y_min - purge_margin, 0] | max) %}                                  # Add margin to y min, compare to 0, and choose the larger
+-- 
+2.39.5
+
