@@ -41,14 +41,6 @@ channel: stable
 repo: mainsail-crew/mainsail
 path: ~/mainsail
 
-# Crowsnest update_manager entry
-[update_manager crowsnest]
-type: git_repo
-path: ~/crowsnest
-origin: https://github.com/mainsail-crew/crowsnest.git
-managed_services: crowsnest
-install_script: tools/pkglist.sh
-
 # Sonar update_manager entry
 [update_manager sonar]
 type: git_repo
@@ -57,15 +49,6 @@ origin: https://github.com/mainsail-crew/sonar.git
 primary_branch: main
 managed_services: sonar
 install_script: tools/install.sh
-
-[update_manager KlipperScreen]
-type: git_repo
-path: ~/KlipperScreen
-origin: https://github.com/KlipperScreen/KlipperScreen.git
-virtualenv: ~/.KlipperScreen-env
-requirements: scripts/KlipperScreen-requirements.txt
-system_dependencies: scripts/system-dependencies.json
-managed_services: KlipperScreen
 
 [update_manager print_area_bed_mesh]
 type: git_repo
@@ -116,11 +99,18 @@ origin: https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging.git
 managed_services: klipper
 primary_branch: main
 
-[update_manager cartographer_plugin]
-type: python
-channel: stable
-virtualenv: ~/klippy-env
-project_name: cartographer3d-plugin
+[update_manager beacon]
+type: git_repo
+channel: dev
+path: ~/beacon_klipper
+origin: https://github.com/beacon3d/beacon_klipper.git
+env: ~/klippy-env/bin/python
+requirements: requirements.txt
+install_script: install.sh
 is_system_service: False
 managed_services: klipper
-info_tags: desc=Cartographer Plugin
+info_tags:
+  desc=Beacon Surface Scanner
+
+[update_manager klipper]
+channel: stable
