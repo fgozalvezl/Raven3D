@@ -7,3 +7,5 @@ __pycache__/
 # Moonraker/Klipper runtime junk
 *.bak
 .moonraker*
+# [save_variables] store: rewritten at runtime (persisted Z offset)
+variables.cfg
